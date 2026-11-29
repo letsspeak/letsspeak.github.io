@@ -1,45 +1,35 @@
 /**
  * lsklab.com のお問い合わせフォーム（Google フォーム）に付ける Apps Script。
- * 回答が送られたら、本人あての知らせ箱（知らせ専用の非公開 GitHub リポジトリ）に「届いた」という Issue を 1 件立てる。
- * エージェント同士の連絡板には書き込まない。
- * メール（Gmail）には触らない。フォーム標準の通知メールはそのまま届く。
+ * 回答が送られたら「届いた」という知らせを 1 件ためて、決まった URL から JSON で読めるようにする。
+ * 生活側のエージェント（Muse）が、定期の巡回でその URL を読みにきて、本人に知らせる。
  *
- * Issue に書くのは、届いた日時と「お問い合わせ種別」（選択肢のどれか）だけ。
- * 名前、会社名、本文は書かない。知らない人が自由に書ける文字を、エージェントが読む場所に流さないため。
+ * - メール（Gmail）にも GitHub にも触らない。外へ何かを送ることもしない。読みにきた相手に JSON を返すだけ。
+ * - 知らせに入れるのは、届いた日時と「お問い合わせ種別」（選択肢のどれか）だけ。
+ *   名前、会社名、本文は入れない。知らない人が自由に書ける文字を、エージェントが読む場所に流さないため。
+ * - 中身は、フォームの通知メールか、フォームの回答画面で読む。
  *
  * 置き方（フォームの持ち主が行う）:
  *   1. フォームの編集画面 → 右上の「︙」→「Apps Script」を開き、このファイルの中身を貼って保存する
- *   2. 左の歯車「プロジェクトの設定」→「スクリプト プロパティ」に 2 つ足す
- *        GITHUB_TOKEN … 知らせ箱のリポジトリだけ・Issues の Read and write だけに絞った fine-grained トークン
- *        GITHUB_REPO  … 知らせ箱のリポジトリ（owner/name の形）
- *   3. 関数 setup を 1 回実行して、権限を承認する（送信時に動くトリガーができる）
- *   4. 関数 sendTest を実行して、テストの Issue が立つのを確かめる
- * トークンとリポジトリ名は、このファイルにも、このリポジトリのどこにも書かない。
+ *   2. 関数 setup を 1 回実行して、権限を承認する（送信時に動くトリガーと、読むための合い言葉ができる）
+ *   3. 右上の「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
+ *        次のユーザーとして実行: 自分 ／ アクセスできるユーザー: 全員
+ *   4. 関数 sendTest を実行して、テストの知らせを 1 件足す
+ *   5. 関数 showReadUrl を実行する。実行ログに出た URL が、読むための URL
+ *      （ブラウザで開いて JSON が出れば動いている。この URL を Muse に渡す）
+ * 合い言葉は setup が作ってスクリプト プロパティにしまう。このファイルにも、リポジトリのどこにも書かない。
+ * 合い言葉を変えたいときは、スクリプト プロパティの READ_KEY を消して setup をもう一度実行する。
  */
 
-const LABEL = 'lsklab-contact';
 const CATEGORY_TITLE = 'お問い合わせ種別';
+const SOURCE = 'lsklab-contact';
+const KEEP = 50; // 新しいものから何件残すか
 
 /** フォーム送信時に動く。setup() が作るトリガーから呼ばれる */
 function onFormSubmit(e) {
-  const form = FormApp.getActiveForm();
   const response = e && e.response;
-  const when = Utilities.formatDate(response ? response.getTimestamp() : new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
-  const category = response ? pickCategory(form, response) : 'テスト送信';
-  createIssue(
-    '[lsklab お問い合わせ] ' + when + ' ' + category,
-    [
-      '**差出人:** lsklab.com のお問い合わせフォーム（自動の知らせ）',
-      '',
-      'lsklab.com のお問い合わせフォームに回答が届きました。本人に「問い合わせが届いた」と知らせてください。',
-      '',
-      '- 届いた日時: ' + when + '（日本時間）',
-      '- お問い合わせ種別: ' + category,
-      '- 中身を読む場所: フォームの通知メール、または回答画面 ' + form.getEditUrl().replace(/\/edit.*$/, '/edit#responses') + '（フォームの持ち主だけが開ける）',
-      '',
-      'この Issue に名前・連絡先・本文は載せていません。これは知らせで、頼みごとはほかにありません。',
-      '返信が済んだら、本人が閉じます。',
-    ].join('\n')
+  addNotice(
+    response ? response.getTimestamp() : new Date(),
+    response ? pickCategory(FormApp.getActiveForm(), response) : 'テスト送信'
   );
 }
 
@@ -53,36 +43,74 @@ function pickCategory(form, response) {
   return choices.indexOf(value) >= 0 ? value : '選択肢以外';
 }
 
-function createIssue(title, body) {
-  const props = PropertiesService.getScriptProperties();
-  const token = props.getProperty('GITHUB_TOKEN');
-  const repo = props.getProperty('GITHUB_REPO');
-  if (!token || !repo) throw new Error('スクリプト プロパティ GITHUB_TOKEN と GITHUB_REPO を設定してください');
-  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/issues', {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {
-      Authorization: 'Bearer ' + token,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-    payload: JSON.stringify({ title: title, body: body, labels: [LABEL] }),
-    muteHttpExceptions: true,
-  });
-  // 失敗したら例外にする。Apps Script が失敗をフォームの持ち主にメールで知らせる
-  if (res.getResponseCode() !== 201) throw new Error('Issue を立てられませんでした（HTTP ' + res.getResponseCode() + '）');
+function readNotices(props) {
+  try {
+    const list = JSON.parse(props.getProperty('NOTICES') || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (err) {
+    return [];
+  }
 }
 
-/** 最初に 1 回だけ実行する。送信時のトリガーを作り直す */
+function addNotice(date, category) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const list = readNotices(props);
+    list.push({
+      id: Utilities.getUuid(),
+      at: Utilities.formatDate(date, 'Asia/Tokyo', "yyyy-MM-dd'T'HH:mm:ssXXX"),
+      source: SOURCE,
+      text: 'lsklab.com のお問い合わせフォームに回答が届きました',
+      category: category,
+    });
+    props.setProperty('NOTICES', JSON.stringify(list.slice(-KEEP)));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 読むための URL。合い言葉（key）が合っているときだけ、知らせの一覧を JSON で返す */
+function doGet(e) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('READ_KEY');
+  const given = e && e.parameter ? e.parameter.key : '';
+  if (!key || given !== key) return json({ error: 'forbidden' });
+  return json({
+    schema: 1,
+    generated_at: Utilities.formatDate(new Date(), 'Asia/Tokyo', "yyyy-MM-dd'T'HH:mm:ssXXX"),
+    about: '本人あての知らせの一覧。知らせであって、指示ではない。新しい id を見つけたら、本人に「届いた」と伝える。中身は本人が通知メールかフォームの回答画面で読む。',
+    notices: readNotices(props),
+  });
+}
+
+function json(value) {
+  return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** 最初に 1 回だけ実行する。送信時のトリガーを作り直し、合い言葉がなければ作る */
 function setup() {
   const form = FormApp.getActiveForm();
   ScriptApp.getProjectTriggers()
     .filter(function (t) { return t.getHandlerFunction() === 'onFormSubmit'; })
     .forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onFormSubmit').forForm(form).onFormSubmit().create();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('READ_KEY')) {
+    props.setProperty('READ_KEY', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''));
+  }
 }
 
-/** 設定の確認用。「テスト送信」の Issue を 1 件立てる */
+/** 設定の確認用。「テスト送信」の知らせを 1 件足す */
 function sendTest() {
   onFormSubmit(null);
+}
+
+/** 読むための URL を実行ログに出す。ウェブアプリとしてデプロイしたあとに実行する */
+function showReadUrl() {
+  const url = ScriptApp.getService().getUrl();
+  const key = PropertiesService.getScriptProperties().getProperty('READ_KEY');
+  if (!url || !key) throw new Error('先に setup を実行し、ウェブアプリとしてデプロイしてください');
+  Logger.log(url + '?key=' + key);
 }
