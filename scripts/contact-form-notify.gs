@@ -19,7 +19,8 @@
  *   3. 右上の「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
  *        次のユーザーとして実行: 自分 ／ アクセスできるユーザー: 全員
  *   4. 関数 sendTest を実行して、テストの知らせを 1 件足す
- *   5. 関数 showReadUrl を実行する。実行ログに出た URL が、読むための URL
+ *   5. 関数 showReadUrl を実行する。実行ログに ?key=… が出る。
+ *      「デプロイを管理」に出るウェブアプリの URL（末尾が /exec）の後ろにそれを付けたものが、読むための URL
  *      （ブラウザで開いて JSON が出れば動いている。この URL を Muse に渡す）
  * 合い言葉は setup が作ってスクリプト プロパティにしまう。このファイルにも、リポジトリのどこにも書かない。
  * 合い言葉を変えたいときは、スクリプト プロパティの READ_KEY を消して setup をもう一度実行する。
@@ -112,10 +113,13 @@ function sendTest() {
   onFormSubmit(null);
 }
 
-/** 読むための URL を実行ログに出す。ウェブアプリとしてデプロイしたあとに実行する */
+/**
+ * 読むための合い言葉を実行ログに出す。
+ * 読むための URL は、「デプロイ」→「デプロイを管理」に出るウェブアプリの URL（末尾が /exec）の後ろに、ログに出た ?key=… を付けたもの。
+ * エディタから実行したときに ScriptApp.getService().getUrl() が返すのは、編集者だけが開ける /dev の URL なので使わない。
+ */
 function showReadUrl() {
-  const url = ScriptApp.getService().getUrl();
   const key = PropertiesService.getScriptProperties().getProperty('READ_KEY');
-  if (!url || !key) throw new Error('先に setup を実行し、ウェブアプリとしてデプロイしてください');
-  Logger.log(url + '?key=' + key);
+  if (!key) throw new Error('先に setup を実行してください');
+  Logger.log('?key=' + key);
 }
