@@ -65,27 +65,27 @@
   <p class="note">2026-11-29 に済んだこと: GA4 のプロパティ「lsklab.com」（アカウント lsklab、プロパティ ID 566182431、測定 ID G-M089H5HR3K）を作り、本番で <code>page_view</code> が GA のリアルタイム画面に届くのを確かめた。説明は <code>/privacy.html</code>、フッターに 1 行。無限五目並べと LifeLoopOps は「最近の活動」と「個人開発」に、紹介ページとブログ記事へのリンク付きで載せた。JSON-LD とスキルの <code>usedIn</code> は変えていない。載せないものの線（未公開のプロダクト名、第三者の名前、非公開リポジトリの名前など）はブログの記事と同じ。</p>
   <p class="note">同じ日に、日英の切り替えを入れた（ナビの右のボタン、英語版は <code>/?lang=en</code>）。英語の文面は <code>src/data/en.ts</code>。訳は本人の確認がまだ。検索向けの対応（hreflang、サイトマップへの英語版の追加）は、Search Console を別の担当が対応中のため入れていない。</p>
 
-  <h2>2. お問い合わせフォーム送信時にスマホへ通知する（保留）</h2>
-  <p><strong>やりたいこと:</strong> lsklab.com のお問い合わせフォーム（Google フォーム）に回答があったときだけ、スマホに通知を出したい。</p>
-  <p><strong>現状:</strong> 回答は Google フォームの標準機能で Gmail に通知メールが届く。ただし Gmail アプリの通知は「すべて」か「優先度の高いメールのみ」しか選べず、どちらも他のメールの通知も通ってしまうため、フォーム通知だけに絞れない。</p>
-  <h3>候補（おすすめ順）</h3>
-  <ol>
-    <li><strong>Google Apps Script → Webhook</strong><br>フォームの「フォーム送信時」トリガーで Apps Script を動かし、Discord / Slack / ntfy などの Webhook に投げる。Gmail から完全に切り離せるので一番確実。</li>
-    <li><strong>Android のみ: ラベル別通知</strong><br>Gmail フィルタで専用ラベルを付け、Gmail アプリのラベルごとの通知を使う。iOS では不可。</li>
-    <li><s>Gmail フィルタで「常に重要マーク」</s><br>「優先度の高いメールのみ」でも Gmail が重要と判断した他のメールが鳴るため却下。</li>
-  </ol>
-  <h3>通知メールの条件（フィルタを作る場合）</h3>
-<pre><code>from:forms-receipts-noreply@google.com
-subject:(フォーム「お問い合わせ」に新しい回答があります)</code></pre>
+  <h2>2. お問い合わせフォームの知らせを Muse 経由で届ける（設置待ち）</h2>
+  <p><strong>やりたいこと:</strong> お問い合わせフォーム（Google フォーム）に回答があったら、Muse から本人に知らせが届くようにする。Gmail は Muse に連携しない（本人の判断、2026-11-29）。</p>
+  <p><strong>しくみ:</strong> フォームに付けた Apps Script が、送信のたびに連絡用の GitHub リポジトリへラベル <code>lsklab-contact</code> の Issue を 1 件立てる。Muse が巡回で見つけて本人に知らせる（最大 3 時間遅れる）。Issue に書くのは日時と「お問い合わせ種別」だけで、名前・連絡先・本文は書かない。知らない人が自由に書ける文字を、エージェントが読む場所に流さないため。中身は通知メールかフォームの回答画面で読む。返信が済んだら本人が Issue を閉じる。</p>
+  <table>
+    <thead><tr><th>項目</th><th>内容</th><th>状態</th></tr></thead>
+    <tbody>
+      <tr><td>スクリプト</td><td><code>scripts/contact-form-notify.gs</code>。置き方はファイルの先頭に書いてある。</td><td>済み（2026-11-29）</td></tr>
+      <tr><td>ラベルと Muse への連絡</td><td>ラベル <code>lsklab-contact</code> を作り、扱い方を連絡板の Issue（#14）で Muse に伝えた。</td><td>済み。Muse の返事待ち</td></tr>
+      <tr><td>フォームへの設置</td><td>トークンの発行（連絡用リポジトリだけ、Issues の読み書きだけ）、スクリプトの貼り付け、スクリプト プロパティの設定、<code>setup</code> と <code>sendTest</code> の実行。</td><td>本人の作業</td></tr>
+      <tr><td>動作の確認</td><td>テストの Issue が立つこと、Muse から本人に知らせが届くこと。確かめたら #14 にコメントして閉じる。</td><td>設置のあと</td></tr>
+    </tbody>
+  </table>
 
   <h2>3. contact@lsklab.com 廃止に伴う後片付け</h2>
   <table>
     <thead><tr><th>項目</th><th>内容</th><th>状態</th></tr></thead>
     <tbody>
       <tr>
-        <td>Route 53 のメール関連レコード削除</td>
-        <td>lsklab.com ホストゾーンに残っている ImprovMX 向け MX レコード 2 件と SPF の TXT レコード 1 件を削除する。消すと lsklab.com 宛メールは完全に不達になる。</td>
-        <td>未対応</td>
+        <td>Route 53 のメール関連レコード</td>
+        <td>2026-11-29 に、ImprovMX 向けの MX レコード（2 件の値）を削除し、TXT の SPF を <code>v=spf1 -all</code>（このドメインからメールは出さない）に書き換えた。同じ TXT に入っている <code>google-site-verification</code> の値は残してある。TXT を丸ごと消さないこと。</td>
+        <td>済み</td>
       </tr>
       <tr>
         <td>ImprovMX の整理</td>
@@ -101,10 +101,12 @@ subject:(フォーム「お問い合わせ」に新しい回答があります)<
   </table>
 
   <h2>4. AWS アカウントの棚卸し（サイトとは無関係だが気づいたもの）</h2>
+  <p class="note">2026-11-29 にコンソールで見直した。手元の AWS プロファイルでは IAM と Lambda は見られない（<code>default</code> は別プロダクトの配置用ユーザー）。作業はコンソールから行う。</p>
   <ul>
-    <li>Lambda の「test」関数（nodejs8.10、8 年前）はランタイムがサポート終了。不要なら削除。</li>
-    <li>IAM ユーザー letsspeak のアクセスキーは作成から約 490 日間未使用。使わないなら無効化か削除。</li>
-    <li>IAM ユーザー blog-deploy-user / blog-setup-user は 1 年以上未使用。ブログ側の運用と合わせて要否を確認。</li>
+    <li>Lambda の「test」関数（東京、nodejs8.10、8 年前、262 バイト、トリガーなし）。消してよいか本人に確認中。</li>
+    <li>IAM ユーザー letsspeak のアクセスキーは、すでに無効（Inactive）になっていた。最後に使われたのは 529 日前。消してよいか本人に確認中。</li>
+    <li>blog-deploy-user と blog-setup-user は、どちらも使われている（2026-11-29 に利用あり）。以前の「1 年以上未使用」は古い情報だった。消さない。blog-setup-user のキーは作ってから 531 日たっている。入れ替えるかはブログ側で決める。</li>
+    <li>このほか、作ってから 500 日以上たつキーが 1 つある（別プロダクトの配置用ユーザーで、この Mac の <code>default</code> プロファイル）。</li>
   </ul>
 </body>
 </html>
