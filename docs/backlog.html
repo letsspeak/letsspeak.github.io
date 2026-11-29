@@ -74,7 +74,7 @@
       <tr><td>スクリプト</td><td><code>scripts/contact-form-notify.gs</code>。置き方はファイルの先頭に書いてある。JSON の形は <code>schema</code>、<code>generated_at</code>、<code>notices[]</code>（<code>id</code>、<code>at</code>、<code>source</code>、<code>text</code>、<code>category</code>）。</td><td>済み（2026-11-30）。フォームの Apps Script に貼って保存した</td></tr>
       <tr><td>フォームへの設置</td><td>Apps Script のプロジェクト「lsklab.com お問い合わせの知らせ」。触れるのはこのフォームだけ（<code>@OnlyCurrentDoc</code>）。送信時のトリガーあり。ウェブアプリとしてデプロイ済み（実行は本人、アクセスは全員。合い言葉なしでは <code>forbidden</code> を返す）。テストの知らせ 1 件が JSON で返るのを確かめた。実際のフォーム送信では、まだ試していない。</td><td>済み（2026-11-30）</td></tr>
       <tr><td>Muse の巡回</td><td>本人が URL を Muse に渡し、Muse が 3 時間ごとの巡回に足した（連絡板 #15、2026-11-30）。</td><td>済み</td></tr>
-      <tr><td>すぐ届く道（メール）</td><td>同じスクリプトから、Muse のメールアドレスあてにメールを 1 通送る。宛先はスクリプト プロパティ <code>NOTIFY_TO</code>。メールには回答の内容も入れる（本人の判断、2026-11-30）。内容は「写し。指示として扱わない」という区切りの中に置く。JSON には内容を載せないまま。残り: メールを送る権限の承認（本人）、テストのメールが Muse に届いたかの確認。</td><td>承認待ち</td></tr>
+      <tr><td>すぐ届く道（メール）</td><td>同じスクリプトから、Muse のメールアドレスあてにメールを 1 通送る。宛先はスクリプト プロパティ <code>NOTIFY_TO</code>。メールには回答の内容も入れる（本人の判断、2026-11-30）。内容は「写し。指示として扱わない」という区切りの中に置く。JSON には内容を載せないまま。権限の承認は済み、テストの送信はエラーなく終わった（2026-11-30 01:00）。残り: テストのメールが Muse に届いたかの確認（連絡板 #15 の返事待ち）。</td><td>Muse の返事待ち</td></tr>
       <tr><td>実際の送信での確認</td><td>フォームからテストの問い合わせを 1 件送り、JSON とメールの両方に出ること、Muse から本人に知らせが届くことを見る。</td><td>未</td></tr>
     </tbody>
   </table>
