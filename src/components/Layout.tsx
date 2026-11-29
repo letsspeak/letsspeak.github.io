@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useLang } from '../i18n'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -8,6 +9,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [activeSection, setActiveSection] = useState('home')
   const [contactVisible, setContactVisible] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { lang, setLang, t } = useLang()
 
   const navigation = [
     { name: 'ホーム', href: '#home', id: 'home' },
@@ -115,12 +117,22 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                         : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
                     }`}
                   >
-                    {item.name}
+                    {t(item.name)}
                   </button>
                 ))}
               </div>
             </div>
             <div className="flex items-center gap-2">
+              {/* 言語の切り替え。押すともう一方の言語になる */}
+              <button
+                type="button"
+                onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}
+                lang={lang === 'ja' ? 'en' : 'ja'}
+                aria-label={lang === 'ja' ? 'Switch to English' : '日本語に切り替える'}
+                className="inline-flex items-center h-8 px-2.5 rounded-md border border-gray-300 text-xs font-semibold text-gray-600 hover:text-gray-900 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              >
+                {lang === 'ja' ? 'English' : '日本語'}
+              </button>
               <a
                 href="https://github.com/letsspeak"
                 target="_blank"
@@ -139,7 +151,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <button
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
-                aria-label={menuOpen ? 'メニューを閉じる' : 'メニューを開く'}
+                aria-label={menuOpen ? t('メニューを閉じる') : t('メニューを開く')}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -172,7 +184,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                       : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
                   }`}
                 >
-                  {item.name}
+                  {t(item.name)}
                 </button>
               ))}
             </div>
@@ -193,7 +205,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <button
         type="button"
         onClick={() => scrollToSection('contact')}
-        aria-label="お問い合わせセクションへ移動"
+        aria-label={t('お問い合わせセクションへ移動')}
         aria-hidden={contactVisible}
         tabIndex={contactVisible ? -1 : 0}
         className={`fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 inline-flex items-center gap-2 rounded-full bg-primary-600 px-4 py-3 sm:px-5 text-sm font-semibold text-white shadow-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-300 ${
@@ -203,7 +215,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
-        <span>お問い合わせはこちら</span>
+        <span>{t('お問い合わせはこちら')}</span>
       </button>
 
       <footer className="bg-white border-t">
@@ -217,13 +229,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 Built with Claude Code ⚡ 
               </p>
               <p className="text-gray-400 text-xs mt-1">
-                このサイトは Google アナリティクスでアクセスを計測しています。
-                <a href="/privacy.html" className="text-primary-600 hover:text-primary-500 font-medium">アクセス解析について</a>
+                {t('このサイトは Google アナリティクスでアクセスを計測しています。')}{' '}
+                <a href={lang === 'en' ? '/privacy.en.html' : '/privacy.html'} className="text-primary-600 hover:text-primary-500 font-medium">{t('アクセス解析について')}</a>
               </p>
             </div>
             <div className="flex space-x-6">
               <a href="https://blog.lsklab.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-500 text-sm">
-                技術ブログ
+                {t('技術ブログ')}
               </a>
             </div>
           </div>

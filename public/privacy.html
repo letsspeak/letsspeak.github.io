@@ -13,7 +13,8 @@
     body { margin: 0; background: #f9fafb; color: #374151; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.8; }
     header { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
     header div, main, footer div { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
-    header div { height: 4rem; display: flex; align-items: center; }
+    header div { height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+    .lang { font-size: .875rem; }
     .brand { font-size: 1.25rem; font-weight: 700; color: #111827; text-decoration: none; }
     .brand span { color: #b91c1c; }
     main { padding-top: 2rem; padding-bottom: 3rem; }
@@ -27,7 +28,7 @@
   </style>
 </head>
 <body>
-  <header><div><a class="brand" href="/">lsk<span>Lab</span></a></div></header>
+  <header><div><a class="brand" href="/">lsk<span>Lab</span></a><a class="lang" href="/privacy.en.html" lang="en">English</a></div></header>
   <main>
     <h1>アクセス解析について</h1>
     <p>このサイト（lsklab.com）は、どのくらい見られているか、どこから来てもらえたかを知るために、Google アナリティクス（Google LLC のアクセス解析サービス）を使っています。</p>

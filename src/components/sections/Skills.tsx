@@ -1,6 +1,7 @@
 import React from 'react'
 import { projects } from '../../data/projects'
 import { careerYears } from '../../data/profile'
+import { useLang } from '../../i18n'
 
 // 年数は職務経歴書・求人サービスの登録値と揃えている。習熟度バーは根拠を示せないため廃止し、
 // 年数と使用した案件名で示す。
@@ -29,8 +30,10 @@ const LEVEL_LEGEND = [
   { level: 5, label: '10年以上' },
 ]
 
-const LevelDots: React.FC<{ level: number }> = ({ level }) => (
-  <span className="inline-flex items-center gap-1" aria-label={`経験レベル ${level} / 5`}>
+const LevelDots: React.FC<{ level: number }> = ({ level }) => {
+  const { t } = useLang()
+  return (
+  <span className="inline-flex items-center gap-1" aria-label={t('経験レベル {level} / 5', { level })}>
     {[1, 2, 3, 4, 5].map((i) => (
       <span
         key={i}
@@ -38,7 +41,8 @@ const LevelDots: React.FC<{ level: number }> = ({ level }) => (
       />
     ))}
   </span>
-)
+  )
+}
 
 const TECH_STACK = [
   { label: '言語', color: 'bg-indigo-100 text-indigo-800', items: ['Swift', 'TypeScript', 'JavaScript', 'Kotlin', 'Java', 'Ruby', 'C#', 'Objective-C', 'PHP', 'C', 'Python', 'SQL', 'LookML', 'SAS', 'PowerShell'] },
@@ -108,6 +112,7 @@ const skillCategories: SkillCategory[] = [
 
 const Skills: React.FC = () => {
   const years = careerYears()
+  const { t } = useLang()
   const skillCount = skillCategories.reduce((n, c) => n + c.skills.length, 0)
 
   return (
@@ -115,15 +120,15 @@ const Skills: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white shadow rounded-lg">
           <div className="px-4 py-5 sm:p-6">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">スキル一覧</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('スキル一覧')}</h1>
             <p className="text-sm text-gray-500 mb-4">
-              年数は職務経歴書と同じ値です。各スキルの下に、実際に使用した案件を示しています。
+              {t('年数は職務経歴書と同じ値です。各スキルの下に、実際に使用した案件を示しています。')}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 text-xs text-gray-500">
               {LEVEL_LEGEND.map((item) => (
                 <span key={item.level} className="inline-flex items-center gap-2">
                   <LevelDots level={item.level} />
-                  {item.label}
+                  {t(item.label)}
                 </span>
               ))}
             </div>
@@ -131,19 +136,19 @@ const Skills: React.FC = () => {
             <div className="space-y-8">
               {skillCategories.map((category) => (
                 <div key={category.name} className="bg-gray-50 rounded-lg p-6">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-4">{category.name}</h2>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-4">{t(category.name)}</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {category.skills.map((skill) => (
                       <div key={skill.name} className="bg-white p-4 rounded-lg shadow-sm">
-                        <h3 className="font-medium text-gray-900 mb-1">{skill.name}</h3>
+                        <h3 className="font-medium text-gray-900 mb-1">{t(skill.name)}</h3>
                         <div className="flex items-center gap-2 mb-3">
                           <LevelDots level={skill.level} />
-                          <span className="text-sm font-semibold text-gray-700 whitespace-nowrap">{skill.years}</span>
+                          <span className="text-sm font-semibold text-gray-700 whitespace-nowrap">{t(skill.years)}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {skill.usedIn.map((name) => (
                             <span key={name} className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded">
-                              {name}
+                              {t(name)}
                             </span>
                           ))}
                         </div>
@@ -155,13 +160,13 @@ const Skills: React.FC = () => {
             </div>
 
             <div className="mt-8 bg-gray-50 border border-gray-200 rounded-lg p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-1">技術スタック</h2>
-              <p className="text-xs text-gray-500 mb-4">職務経歴書に記載している使用経験のある技術の一覧です。</p>
+              <h2 className="text-lg font-semibold text-gray-900 mb-1">{t('技術スタック')}</h2>
+              <p className="text-xs text-gray-500 mb-4">{t('職務経歴書に記載している使用経験のある技術の一覧です。')}</p>
               <div className="space-y-3">
                 {TECH_STACK.map((group) => (
                   <div key={group.label} className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
                     <span className={`inline-flex self-start whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full sm:w-32 sm:justify-center ${group.color}`}>
-                      {group.label}
+                      {t(group.label)}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {group.items.map((item) => (
@@ -177,16 +182,16 @@ const Skills: React.FC = () => {
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary-600">{years}年</div>
-                <div className="text-sm font-medium text-gray-500">システム開発（2009年8月〜）</div>
+                <div className="text-3xl font-bold text-primary-600">{t('{years}年', { years })}</div>
+                <div className="text-sm font-medium text-gray-500">{t('システム開発（2009年8月〜）')}</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary-600">{projects.length}件</div>
-                <div className="text-sm font-medium text-gray-500">参画案件</div>
+                <div className="text-3xl font-bold text-primary-600">{t('{n}件', { n: projects.length })}</div>
+                <div className="text-sm font-medium text-gray-500">{t('参画案件')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary-600">{skillCount}</div>
-                <div className="text-sm font-medium text-gray-500">実務で使用した主要技術</div>
+                <div className="text-sm font-medium text-gray-500">{t('実務で使用した主要技術')}</div>
               </div>
             </div>
           </div>

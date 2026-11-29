@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLang } from '../../i18n'
 
 // Google フォームの「送信」→「<>」で表示される埋め込み用 URL（.../viewform?embedded=true）を設定する
 const GOOGLE_FORM_URL: string = 'https://docs.google.com/forms/d/e/1FAIpQLSde36kj-Hu004CWZ4ocXdQz6Yfhw9n8KaVX-pAgaESRYSDq1w/viewform?embedded=true'
@@ -37,26 +38,25 @@ const SERVICES = [
 ]
 
 const Contact: React.FC = () => {
+  const { t } = useLang()
   return (
     <section id="contact" className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white shadow rounded-lg">
           <div className="px-4 py-5 sm:p-6">
-            <h1 className="text-3xl font-bold text-gray-900 mb-8">お問い合わせ</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">{t('お問い合わせ')}</h1>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div>
                 <div className="mb-8">
                   <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                    お気軽にお声がけください
+                    {t('お気軽にお声がけください')}
                   </h2>
                   <p className="text-gray-700 leading-relaxed mb-4">
-                    プロジェクトのご相談、技術的なお問い合わせ、協業のご提案など、
-                    どのような内容でもお気軽にご連絡ください。
+                    {t('プロジェクトのご相談、技術的なお問い合わせ、協業のご提案など、どのような内容でもお気軽にご連絡ください。')}
                   </p>
                   <p className="text-gray-700 leading-relaxed">
-                    AI 機能を備えたプロダクト開発、Web・モバイルアプリ開発、データ分析基盤、プロジェクト管理について、
-                    技術的な実現可能性や最適なアプローチをご相談いただけます。
+                    {t('AI 機能を備えたプロダクト開発、Web・モバイルアプリ開発、データ分析基盤、プロジェクト管理について、技術的な実現可能性や最適なアプローチをご相談いただけます。')}
                   </p>
                 </div>
 
@@ -82,7 +82,7 @@ const Contact: React.FC = () => {
                       </svg>
                     </div>
                     <div className="ml-4">
-                      <h3 className="text-lg text-gray-900">技術ブログ</h3>
+                      <h3 className="text-lg text-gray-900">{t('技術ブログ')}</h3>
                       <a href="https://blog.lsklab.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:text-primary-500">
                         blog.lsklab.com
                       </a>
@@ -105,7 +105,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div className="mt-8">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">対応可能な案件</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('対応可能な案件')}</h3>
                   <ul className="space-y-2">
                     {SERVICES.map((item) => (
                       <li key={item.title} className="flex items-start gap-3 bg-white border border-gray-200 rounded-lg px-4 py-3">
@@ -115,8 +115,8 @@ const Contact: React.FC = () => {
                           </svg>
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-gray-900">{item.title}</p>
-                          <p className="text-xs text-gray-500 mt-0.5">{item.detail}</p>
+                          <p className="text-sm font-bold text-gray-900">{t(item.title)}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">{t(item.detail)}</p>
                         </div>
                       </li>
                     ))}
@@ -127,22 +127,22 @@ const Contact: React.FC = () => {
               <div>
                 <div className="bg-gray-50 p-6 rounded-lg">
                   <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                    お問い合わせフォーム
+                    {t('お問い合わせフォーム')}
                   </h2>
                   {GOOGLE_FORM_URL ? (
                     <>
                       <p className="text-gray-600 text-sm mb-6">
-                        下記フォームよりご連絡ください。通常 2〜3 営業日以内にご返信いたします。
+                        {t('下記フォームよりご連絡ください。通常 2〜3 営業日以内にご返信いたします。')}
                       </p>
                       <div className="rounded-lg overflow-hidden bg-white border border-gray-200">
                         <iframe
                           src={GOOGLE_FORM_URL}
-                          title="お問い合わせフォーム"
+                          title={t('お問い合わせフォーム')}
                           className="w-full"
                           style={{ height: '900px' }}
                           loading="lazy"
                         >
-                          読み込んでいます…
+                          {t('読み込んでいます…')}
                         </iframe>
                       </div>
                       <div className="mt-4 text-center">
@@ -152,22 +152,22 @@ const Contact: React.FC = () => {
                           rel="noopener noreferrer"
                           className="text-sm text-primary-600 hover:text-primary-500"
                         >
-                          フォームが表示されない場合はこちら
+                          {t('フォームが表示されない場合はこちら')}
                         </a>
                       </div>
                     </>
                   ) : (
                     <>
                       <p className="text-gray-600 text-sm mb-6">
-                        現在、お問い合わせフォームを準備中です。<br />
-                        お急ぎの場合は、GitHub または X のDMにてご連絡ください。
+                        {t('現在、お問い合わせフォームを準備中です。')}<br />
+                        {t('お急ぎの場合は、GitHub または X のDMにてご連絡ください。')}
                       </p>
                       <div className="p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
                         <svg className="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10m0 0V6a2 2 0 00-2-2H9a2 2 0 00-2 2v2m10 0v10a2 2 0 01-2 2H9a2 2 0 01-2-2V8m10 0V6a2 2 0 00-2-2H9a2 2 0 00-2 2v2" />
                         </svg>
-                        <p className="text-gray-500 text-sm">お問い合わせフォーム</p>
-                        <p className="text-gray-400 text-xs">準備中</p>
+                        <p className="text-gray-500 text-sm">{t('お問い合わせフォーム')}</p>
+                        <p className="text-gray-400 text-xs">{t('準備中')}</p>
                       </div>
                     </>
                   )}
@@ -175,13 +175,13 @@ const Contact: React.FC = () => {
 
                 <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
                   <h3 className="text-lg font-semibold text-green-900 mb-2">
-                    対応時間
+                    {t('対応時間')}
                   </h3>
                   <div className="text-green-800 space-y-1 text-sm">
-                    <p>平日: 9:00 - 18:00</p>
-                    <p>土日祝: 要相談</p>
+                    <p>{t('平日: 9:00 - 18:00')}</p>
+                    <p>{t('土日祝: 要相談')}</p>
                     <p className="text-xs text-green-600 mt-2">
-                      ※ お急ぎの場合はその旨をフォームにご記載ください
+                      {t('※ お急ぎの場合はその旨をフォームにご記載ください')}
                     </p>
                   </div>
                 </div>

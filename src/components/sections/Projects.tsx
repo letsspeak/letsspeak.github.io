@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { projects } from '../../data/projects'
+import { useLang } from '../../i18n'
 
 // 詳細表示中は URL を #projects/<id> にして、ブラウザの「戻る」で一覧に戻れるようにする
 const HASH_PREFIX = '#projects/'
@@ -18,11 +19,11 @@ const scrollToProjects = () => {
   }
 }
 
-const statusBadge = (status: string) => {
+const statusBadge = (status: string, t: (ja: string) => string) => {
   if (status === 'in-progress') {
-    return <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap">進行中</span>
+    return <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap">{t('進行中')}</span>
   }
-  return <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap">完了</span>
+  return <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap">{t('完了')}</span>
 }
 
 const APPROACHES = [
@@ -53,6 +54,7 @@ const APPROACHES = [
 ]
 
 const Projects: React.FC = () => {
+  const { t, period } = useLang()
   const [selectedProject, setSelectedProject] = useState<string | null>(projectIdFromHash)
 
   // 戻る / 進む で URL が変わったら表示を同期する
@@ -91,11 +93,11 @@ const Projects: React.FC = () => {
         <div className="bg-white shadow rounded-lg">
           <div className="px-4 py-5 sm:p-6">
             <div className="flex justify-between items-center mb-2">
-              <h1 className="text-3xl font-bold text-gray-900">プロジェクト一覧</h1>
-              <div className="text-sm text-gray-500">{projects.length} 件</div>
+              <h1 className="text-3xl font-bold text-gray-900">{t('プロジェクト一覧')}</h1>
+              <div className="text-sm text-gray-500">{t('{n} 件', { n: projects.length })}</div>
             </div>
             <p className="text-sm text-gray-500 mb-8">
-              職務経歴書と同じ内容を新しい順に掲載しています。所属・取引先は業種のみ記載しています。
+              {t('職務経歴書と同じ内容を新しい順に掲載しています。所属・取引先は業種のみ記載しています。')}
             </p>
 
             {!selectedProjectData ? (
@@ -108,18 +110,18 @@ const Projects: React.FC = () => {
                     }`}
                   >
                     <div className="flex justify-between items-start gap-2 mb-3">
-                      <h2 className="text-lg font-semibold text-gray-900">{project.title}</h2>
-                      {statusBadge(project.status)}
+                      <h2 className="text-lg font-semibold text-gray-900">{t(project.title)}</h2>
+                      {statusBadge(project.status, t)}
                     </div>
 
-                    <p className="text-gray-600 text-sm mb-4">{project.description}</p>
+                    <p className="text-gray-600 text-sm mb-4">{t(project.description)}</p>
 
                     {project.technologies.length > 0 && (
                       <div className="mb-4">
                         <div className="flex flex-wrap gap-1">
                           {project.technologies.slice(0, 4).map((tech) => (
                             <span key={tech} className="bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded">
-                              {tech}
+                              {t(tech)}
                             </span>
                           ))}
                           {project.technologies.length > 4 && (
@@ -130,19 +132,19 @@ const Projects: React.FC = () => {
                     )}
 
                     <div className="text-xs text-gray-500 mb-4 mt-auto space-y-0.5">
-                      <div>期間: {project.period}（{project.months}ヶ月）</div>
+                      <div>{t('期間: {period}（{months}ヶ月）', { period: period(project.period), months: project.months })}</div>
                       <div>
-                        役割: {project.role}
-                        {project.teamSize ? ` ／ 規模: ${project.teamSize}名` : ''}
+                        {t('役割: {role}', { role: project.role })}
+                        {project.teamSize ? t(' ／ 規模: {n}名', { n: project.teamSize }) : ''}
                       </div>
-                      <div>業種: {project.industry} ／ {project.employment}</div>
+                      <div>{t('業種: {industry} ／ {employment}', { industry: t(project.industry), employment: t(project.employment) })}</div>
                     </div>
 
                     <button
                       onClick={() => openProject(project.id)}
                       className="text-primary-600 hover:text-primary-500 text-sm font-medium text-left"
                     >
-                      詳細を見る →
+                      {t('詳細を見る →')}
                     </button>
                   </div>
                 ))}
@@ -157,28 +159,28 @@ const Projects: React.FC = () => {
                     <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                     </svg>
-                    プロジェクト一覧に戻る
+                    {t('プロジェクト一覧に戻る')}
                   </button>
                 </div>
 
                 <div className="flex justify-between items-start gap-4 mb-6">
                   <div>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">{selectedProjectData.title}</h1>
-                    <p className="text-lg text-gray-600">{selectedProjectData.description}</p>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-2">{t(selectedProjectData.title)}</h1>
+                    <p className="text-lg text-gray-600">{t(selectedProjectData.description)}</p>
                   </div>
-                  {statusBadge(selectedProjectData.status)}
+                  {statusBadge(selectedProjectData.status, t)}
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div className="lg:col-span-2">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4">担当内容</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('担当内容')}</h2>
                     <ul className="space-y-2">
                       {selectedProjectData.responsibilities.map((item) => (
                         <li key={item} className="flex items-start text-gray-700">
                           <svg className="w-5 h-5 text-primary-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
-                          <span>{item}</span>
+                          <span>{t(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -186,33 +188,33 @@ const Projects: React.FC = () => {
 
                   <div>
                     <div className="bg-gray-50 p-6 rounded-lg">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">プロジェクト詳細</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('プロジェクト詳細')}</h3>
                       <dl className="space-y-3">
                         <div>
-                          <dt className="text-sm font-medium text-gray-500">期間</dt>
-                          <dd className="text-sm text-gray-900">{selectedProjectData.period}（{selectedProjectData.months}ヶ月）</dd>
+                          <dt className="text-sm font-medium text-gray-500">{t('期間')}</dt>
+                          <dd className="text-sm text-gray-900">{t('{period}（{months}ヶ月）', { period: period(selectedProjectData.period), months: selectedProjectData.months })}</dd>
                         </div>
                         <div>
-                          <dt className="text-sm font-medium text-gray-500">役割</dt>
+                          <dt className="text-sm font-medium text-gray-500">{t('役割')}</dt>
                           <dd className="text-sm text-gray-900">{selectedProjectData.role}</dd>
                         </div>
                         {selectedProjectData.teamSize && (
                           <div>
-                            <dt className="text-sm font-medium text-gray-500">チーム規模</dt>
-                            <dd className="text-sm text-gray-900">{selectedProjectData.teamSize}名</dd>
+                            <dt className="text-sm font-medium text-gray-500">{t('チーム規模')}</dt>
+                            <dd className="text-sm text-gray-900">{t('{n}名', { n: selectedProjectData.teamSize })}</dd>
                           </div>
                         )}
                         <div>
-                          <dt className="text-sm font-medium text-gray-500">業種・契約形態</dt>
-                          <dd className="text-sm text-gray-900">{selectedProjectData.industry} ／ {selectedProjectData.employment}</dd>
+                          <dt className="text-sm font-medium text-gray-500">{t('業種・契約形態')}</dt>
+                          <dd className="text-sm text-gray-900">{t('{industry} ／ {employment}', { industry: t(selectedProjectData.industry), employment: t(selectedProjectData.employment) })}</dd>
                         </div>
                         {selectedProjectData.technologies.length > 0 && (
                           <div>
-                            <dt className="text-sm font-medium text-gray-500 mb-2">使用技術</dt>
+                            <dt className="text-sm font-medium text-gray-500 mb-2">{t('使用技術')}</dt>
                             <dd className="flex flex-wrap gap-1">
                               {selectedProjectData.technologies.map((tech) => (
                                 <span key={tech} className="bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded">
-                                  {tech}
+                                  {t(tech)}
                                 </span>
                               ))}
                             </dd>
@@ -227,7 +229,7 @@ const Projects: React.FC = () => {
 
             {!selectedProjectData && (
               <div className="mt-8">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">プロジェクトへの取り組み方針</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('プロジェクトへの取り組み方針')}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {APPROACHES.map((item) => (
                     <div key={item.title} className="flex gap-4 bg-gray-50 border border-gray-200 rounded-lg p-5">
@@ -237,8 +239,8 @@ const Projects: React.FC = () => {
                         </svg>
                       </span>
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900">{item.title}</h3>
-                        <p className="text-sm text-gray-600 leading-relaxed mt-1">{item.detail}</p>
+                        <h3 className="text-sm font-bold text-gray-900">{t(item.title)}</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed mt-1">{t(item.detail)}</p>
                       </div>
                     </div>
                   ))}

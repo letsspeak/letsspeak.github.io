@@ -59,16 +59,11 @@
         <td>年齢は <code>src/data/profile.ts</code> の基準年から年ベースで自動計算している。誕生日が年の後半のため、誕生日から年末までは 1 歳若く表示される。月まで考慮するなら誕生月を定数に追加する（生年月日は公開しない）。</td>
         <td class="loc"><code>src/components/sections/About.tsx</code></td>
       </tr>
-      <tr>
-        <td class="pri pri-low">低</td>
-        <td>4. 言語切り替え（日英）</td>
-        <td>要件定義にあるが未実装。</td>
-        <td class="loc">—</td>
-      </tr>
     </tbody>
   </table>
 
   <p class="note">2026-11-29 に済んだこと: GA4 のプロパティ「lsklab.com」（アカウント lsklab、プロパティ ID 566182431、測定 ID G-M089H5HR3K）を作り、本番で <code>page_view</code> が GA のリアルタイム画面に届くのを確かめた。説明は <code>/privacy.html</code>、フッターに 1 行。無限五目並べと LifeLoopOps は「最近の活動」と「個人開発」に、紹介ページとブログ記事へのリンク付きで載せた。JSON-LD とスキルの <code>usedIn</code> は変えていない。載せないものの線（未公開のプロダクト名、第三者の名前、非公開リポジトリの名前など）はブログの記事と同じ。</p>
+  <p class="note">同じ日に、日英の切り替えを入れた（ナビの右のボタン、英語版は <code>/?lang=en</code>）。英語の文面は <code>src/data/en.ts</code>。訳は本人の確認がまだ。検索向けの対応（hreflang、サイトマップへの英語版の追加）は、Search Console を別の担当が対応中のため入れていない。</p>
 
   <h2>2. お問い合わせフォーム送信時にスマホへ通知する（保留）</h2>
   <p><strong>やりたいこと:</strong> lsklab.com のお問い合わせフォーム（Google フォーム）に回答があったときだけ、スマホに通知を出したい。</p>

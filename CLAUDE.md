@@ -94,7 +94,8 @@ npm run deploy
 - **社名は載せない**: 所属・取引先は業種と契約形態のみ。リポジトリは公開されている
 - **MIME対応**: ビルド済みファイルを直接配置してMIMEタイプ問題を回避
 - **Vite の入口は `src/index.html`**: リポジトリ直下の `index.html` はデプロイ用 Action が置くビルド成果物なので編集しない（`vite.config.ts` の `root: 'src'` 参照）
-- **アクセスの計測**: Google アナリティクス 4（アカウント「lsklab」、プロパティ「lsklab.com」）。`src/analytics.ts` が本番のホスト名（lsklab.com）のときだけタグを読み込む。読者向けの説明は `public/privacy.html`（静的なページで、計測はしない）。計測の内容を変えたら説明も直す
+- **日英の切り替え**: 日本語が正。英語は `src/data/en.ts` の辞書（キーは日本語の原文そのもの）から `useLang()` の `t()` で引く（`src/i18n.tsx`）。画面の日本語を直したら、同じキーを `en.ts` でも直す。キーがないと日本語のまま出る。英語版の URL は `/?lang=en`。数字・技術・年数は英語側で足したり変えたりしない
+- **アクセスの計測**: Google アナリティクス 4（アカウント「lsklab」、プロパティ「lsklab.com」）。`src/analytics.ts` が本番のホスト名（lsklab.com）のときだけタグを読み込む。読者向けの説明は `public/privacy.html` と英語の `public/privacy.en.html`（静的なページで、計測はしない）。計測の内容を変えたら説明も直す
 - **お問い合わせフォーム**: Google フォームを `src/components/sections/Contact.tsx` の `GOOGLE_FORM_URL` で埋め込み（メール転送や Lambda などのサーバー側実装は撤去済み。contact@lsklab.com も廃止）
 
 ## Troubleshooting
