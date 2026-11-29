@@ -56,7 +56,7 @@
       <tr>
         <td class="pri pri-low">低</td>
         <td>3. 年齢表示の扱い</td>
-        <td>2026-11-29 に 1985 年生まれ・41 歳に直した（それまでは 40 歳と出ていた）。誕生月が未確認で、仮に 11 月から 1 つ増やしている（<code>src/data/profile.ts</code> の <code>AGE_UP_FROM_MONTH</code>）。本当の誕生月を本人に聞いて直す。生年月日そのものは公開しない。</td>
+        <td>2026-11-30 に本人に確かめて、1985 年 11 月生まれとして計算するようにした（<code>src/data/profile.ts</code>）。生年月日そのものは公開しない方針なので、日はコードに書かず、月の単位で数えている。そのため、毎年 11 月 1 日から誕生日の前日までは 1 歳上に出る。日まで入れて正確にするかは本人しだい。</td>
         <td class="loc"><code>src/data/profile.ts</code></td>
       </tr>
     </tbody>
