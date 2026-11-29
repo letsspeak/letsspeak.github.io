@@ -34,6 +34,9 @@ const Home: React.FC = () => {
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text',
+                      // グラデーションは文字の箱の内側だけに塗られる。g や p の下に出る部分が切れないよう、下に余白を足して同じだけ詰める
+                      paddingBottom: '0.2em',
+                      marginBottom: '-0.2em',
                     }}>{t('ユーザー向けプロダクト')}</span>
                     <span className="block">
                       {t('を作る')}<span className="inline-block whitespace-nowrap">{t('フルスタックエンジニア')}</span>

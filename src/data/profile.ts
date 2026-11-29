@@ -4,16 +4,22 @@
 // システム開発の開始年月（2009年8月、ゲームのデバッグ業務 PL から）
 export const CAREER_START = { year: 2009, month: 8 }
 
-// 年ベースの年齢計算用。生年月日は公開しない。
-// 誕生日が年の後半のため、暦年の大半で正しい値になるよう 1986 を基準にしている。
-const AGE_BASE_YEAR = 1986
+// 年齢の計算用。生年月日は公開しない。
+// 1985 年生まれ。誕生日は年の後半で、2026-11-29 の時点で 41 歳（本人に確認）。
+// 誕生月は確認できていないので、仮に 11 月から 1 つ増やしている。
+// 本当の誕生月がこれより早い年は、誕生月から 10 月までのあいだ 1 歳若く出る。
+const AGE_BIRTH_YEAR = 1985
+const AGE_UP_FROM_MONTH = 11
 
 export const careerYears = (now: Date = new Date()): number => {
   const years = now.getFullYear() - CAREER_START.year
   return now.getMonth() + 1 >= CAREER_START.month ? years : years - 1
 }
 
-export const age = (now: Date = new Date()): number => now.getFullYear() - AGE_BASE_YEAR
+export const age = (now: Date = new Date()): number => {
+  const years = now.getFullYear() - AGE_BIRTH_YEAR
+  return now.getMonth() + 1 >= AGE_UP_FROM_MONTH ? years : years - 1
+}
 
 export const profile = {
   name: '大宮 将嗣',

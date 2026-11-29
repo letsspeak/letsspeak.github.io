@@ -56,8 +56,8 @@
       <tr>
         <td class="pri pri-low">低</td>
         <td>3. 年齢表示の扱い</td>
-        <td>年齢は <code>src/data/profile.ts</code> の基準年から年ベースで自動計算している。誕生日が年の後半のため、誕生日から年末までは 1 歳若く表示される。月まで考慮するなら誕生月を定数に追加する（生年月日は公開しない）。</td>
-        <td class="loc"><code>src/components/sections/About.tsx</code></td>
+        <td>2026-11-29 に 1985 年生まれ・41 歳に直した（それまでは 40 歳と出ていた）。誕生月が未確認で、仮に 11 月から 1 つ増やしている（<code>src/data/profile.ts</code> の <code>AGE_UP_FROM_MONTH</code>）。本当の誕生月を本人に聞いて直す。生年月日そのものは公開しない。</td>
+        <td class="loc"><code>src/data/profile.ts</code></td>
       </tr>
     </tbody>
   </table>
