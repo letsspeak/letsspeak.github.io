@@ -71,10 +71,9 @@
   <table>
     <thead><tr><th>項目</th><th>内容</th><th>状態</th></tr></thead>
     <tbody>
-      <tr><td>スクリプト</td><td><code>scripts/contact-form-notify.gs</code>。置き方はファイルの先頭に書いてある。JSON の形は <code>schema</code>、<code>generated_at</code>、<code>notices[]</code>（<code>id</code>、<code>at</code>、<code>source</code>、<code>text</code>、<code>category</code>）。</td><td>書いた（2026-11-30）。本人の確認待ち</td></tr>
-      <tr><td>フォームへの設置</td><td>スクリプトの貼り付け、<code>setup</code> の実行、ウェブアプリとしてデプロイ、<code>sendTest</code> と <code>showReadUrl</code> の実行。</td><td>本人の作業</td></tr>
+      <tr><td>スクリプト</td><td><code>scripts/contact-form-notify.gs</code>。置き方はファイルの先頭に書いてある。JSON の形は <code>schema</code>、<code>generated_at</code>、<code>notices[]</code>（<code>id</code>、<code>at</code>、<code>source</code>、<code>text</code>、<code>category</code>）。</td><td>済み（2026-11-30）。フォームの Apps Script に貼って保存した</td></tr>
+      <tr><td>フォームへの設置</td><td><code>setup</code> の実行（権限の承認は本人）、ウェブアプリとしてデプロイ、<code>sendTest</code> と <code>showReadUrl</code> の実行、JSON が返ることの確認。</td><td>権限の承認待ち</td></tr>
       <tr><td>Muse に URL を渡す</td><td>読むための URL には合い言葉が入るので、連絡板には書かず、本人が Muse に直接渡す。</td><td>設置のあと</td></tr>
-      <tr><td>片付け</td><td>途中で作った非公開リポジトリ（知らせ箱の案）は使わない。消してよいか本人に確認中。</td><td>確認中</td></tr>
     </tbody>
   </table>
 
@@ -103,8 +102,7 @@
   <h2>4. AWS アカウントの棚卸し（サイトとは無関係だが気づいたもの）</h2>
   <p class="note">2026-11-29 にコンソールで見直した。手元の AWS プロファイルでは IAM と Lambda は見られない（<code>default</code> は別プロダクトの配置用ユーザー）。作業はコンソールから行う。</p>
   <ul>
-    <li>Lambda の「test」関数（東京、nodejs8.10、8 年前、262 バイト、トリガーなし）。消してよいか本人に確認中。</li>
-    <li>IAM ユーザー letsspeak のアクセスキーは、すでに無効（Inactive）になっていた。最後に使われたのは 529 日前。消してよいか本人に確認中。</li>
+    <li>2026-11-30 に済んだこと: Lambda の「test」関数（東京、nodejs8.10、雛形のまま）と、IAM ユーザー letsspeak の無効になっていたアクセスキーを、本人の了承のうえ削除した。</li>
     <li>blog-deploy-user と blog-setup-user は、どちらも使われている（2026-11-29 に利用あり）。以前の「1 年以上未使用」は古い情報だった。消さない。blog-setup-user のキーは作ってから 531 日たっている。入れ替えるかはブログ側で決める。</li>
     <li>このほか、作ってから 500 日以上たつキーが 1 つある（別プロダクトの配置用ユーザーで、この Mac の <code>default</code> プロファイル）。</li>
   </ul>
