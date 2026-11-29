@@ -29,11 +29,41 @@ export const profile = {
   environment: 'macOS／iPhone／Vim',
 }
 
-// 個人開発（公開済みのもの）
-export const personalProjects = [
+// 個人開発（公開済みのもの）。links は公開されているページだけを載せる
+export interface PersonalProject {
+  year: string
+  title: string
+  detail: string
+  inProgress?: boolean
+  links?: { label: string; url: string }[]
+}
+
+// 2026年11月に公開したもの。トップの「最近の活動」にも出す
+export const GOMOKU_URL = 'https://gomoku.lsklab.com/'
+export const LIFELOOPOPS_URL = 'https://lifeloopops.github.io/ja.html'
+
+export const personalProjects: PersonalProject[] = [
   { year: '2016年', title: 'iOS向け ポケモンGO 個体値スキャナーアプリ', detail: 'App Store で公開' },
   { year: '2019年', title: 'Swift + React + Redux の SSR サイト', detail: 'CircleCI → AWS ECS への自動デプロイを構築' },
   { year: '2020年', title: 'Next.js + redux-observable の商品紹介サイト', detail: '' },
   { year: '2021年', title: 'AWS CDK + Lambda の自動投稿 BOT', detail: '感染者数を毎日ツイートする BOT' },
+  {
+    year: '2026年11月',
+    title: 'LifeLoopOps',
+    detail: '常時稼働のエージェントが生活の中で拾ったものを起点に、開発と運用をひと続きの輪として回すやり方を提唱。2026年11月時点では取り決めの段階',
+    links: [
+      { label: '紹介ページ', url: LIFELOOPOPS_URL },
+      { label: 'ブログ記事', url: 'https://blog.lsklab.com/posts/2026-11/2026-11-29-lifeloopops' },
+    ],
+  },
+  {
+    year: '2026年11月',
+    title: '無限五目並べ',
+    detail: '無限に広がる盤面で AI と対戦する五目並べ。サーバーもログインもない静的な Web アプリ',
+    links: [
+      { label: '遊ぶ', url: GOMOKU_URL },
+      { label: 'ブログ記事', url: 'https://blog.lsklab.com/posts/2026-11/2026-11-29-infinite-gomoku-release' },
+    ],
+  },
   { year: '2026年10〜11月', title: 'LLM API + RAG + エージェントの自習プロダクト', detail: 'Next.js + TypeScript + Claude API。2026年11月に公開予定', inProgress: true },
 ]

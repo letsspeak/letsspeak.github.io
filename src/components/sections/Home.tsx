@@ -1,6 +1,6 @@
 import React from 'react'
 import { projects } from '../../data/projects'
-import { careerYears } from '../../data/profile'
+import { careerYears, GOMOKU_URL, LIFELOOPOPS_URL } from '../../data/profile'
 
 const Home: React.FC = () => {
   const scrollToSection = (sectionId: string) => {
@@ -91,6 +91,22 @@ const Home: React.FC = () => {
                     <p className="text-xs text-gray-400 mt-1">{project.period}（{project.role}）</p>
                   </div>
                 ))}
+                <div className="border-l-4 border-emerald-500 pl-4">
+                  <h3 className="text-sm font-medium text-gray-900">
+                    <a href={GOMOKU_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary-600 underline decoration-gray-300 underline-offset-2">無限五目並べ</a>
+                    <span className="ml-2 bg-emerald-100 text-emerald-800 text-xs font-medium px-2 py-0.5 rounded-full">公開</span>
+                  </h3>
+                  <p className="text-sm text-gray-500">無限に広がる盤面で AI と対戦する五目並べ。三三・四四・長連の禁じ手あり。登録なしで、すぐ遊べます。</p>
+                  <p className="text-xs text-gray-400 mt-1">2026年11月（個人開発）</p>
+                </div>
+                <div className="border-l-4 border-emerald-500 pl-4">
+                  <h3 className="text-sm font-medium text-gray-900">
+                    <a href={LIFELOOPOPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary-600 underline decoration-gray-300 underline-offset-2">LifeLoopOps</a>
+                    <span className="ml-2 bg-emerald-100 text-emerald-800 text-xs font-medium px-2 py-0.5 rounded-full">提唱</span>
+                  </h3>
+                  <p className="text-sm text-gray-500">Life-in-the-Loop で回す開発と運用。常時稼働のエージェントが生活の中で拾ったものを起点に、開発と運用をひと続きの輪として回すやり方。</p>
+                  <p className="text-xs text-gray-400 mt-1">2026年11月（紹介ページを公開。取り決めの段階）</p>
+                </div>
                 <div className="border-l-4 border-purple-400 pl-4">
                   <h3 className="text-sm font-medium text-gray-900">
                     LLM API／RAG／エージェントの自習プロダクト

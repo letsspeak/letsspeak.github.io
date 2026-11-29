@@ -107,6 +107,11 @@ const About: React.FC = () => {
                         <span className="text-gray-800">
                           {item.title}
                           {item.detail && <span className="text-gray-500">（{item.detail}）</span>}
+                          {item.links?.map((link) => (
+                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="ml-2 text-primary-600 hover:text-primary-500 whitespace-nowrap">
+                              {link.label} →
+                            </a>
+                          ))}
                           {item.inProgress && (
                             <span className="ml-2 bg-purple-100 text-purple-800 text-xs font-medium px-2 py-0.5 rounded-full">開発中</span>
                           )}

@@ -216,6 +216,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <p className="text-gray-400 text-xs mt-1">
                 Built with Claude Code ⚡ 
               </p>
+              <p className="text-gray-400 text-xs mt-1">
+                このサイトは Google アナリティクスでアクセスを計測しています。
+                <a href="/privacy.html" className="text-primary-600 hover:text-primary-500 font-medium">アクセス解析について</a>
+              </p>
             </div>
             <div className="flex space-x-6">
               <a href="https://blog.lsklab.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-500 text-sm">
