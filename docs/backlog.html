@@ -65,15 +65,15 @@
   <p class="note">2026-11-29 に済んだこと: GA4 のプロパティ「lsklab.com」（アカウント lsklab、プロパティ ID 566182431、測定 ID G-M089H5HR3K）を作り、本番で <code>page_view</code> が GA のリアルタイム画面に届くのを確かめた。説明は <code>/privacy.html</code>、フッターに 1 行。無限五目並べと LifeLoopOps は「最近の活動」と「個人開発」に、紹介ページとブログ記事へのリンク付きで載せた。JSON-LD とスキルの <code>usedIn</code> は変えていない。載せないものの線（未公開のプロダクト名、第三者の名前、非公開リポジトリの名前など）はブログの記事と同じ。</p>
   <p class="note">同じ日に、日英の切り替えを入れた（ナビの右のボタン、英語版は <code>/?lang=en</code>）。英語の文面は <code>src/data/en.ts</code>。訳は本人の確認がまだ。検索向けの対応（hreflang、サイトマップへの英語版の追加）は、Search Console を別の担当が対応中のため入れていない。</p>
 
-  <h2>2. お問い合わせフォームの知らせを Muse 経由で届ける（設置待ち）</h2>
+  <h2>2. お問い合わせフォームの知らせを Muse 経由で届ける（設置済み。Muse に URL を渡すのが残り）</h2>
   <p><strong>やりたいこと:</strong> お問い合わせフォーム（Google フォーム）に回答があったら、Muse から本人に知らせが届くようにする。Gmail は Muse に連携しない（本人の判断、2026-11-29）。</p>
   <p><strong>しくみ:</strong> フォームに付けた Apps Script が、送信のたびに「届いた」という知らせを 1 件ためる。同じスクリプトが、合い言葉付きの URL から知らせの一覧を JSON で返す。Muse が定期の巡回でその URL を読みにきて、本人に知らせる（急がないので、巡回の間隔だけ遅れてよい）。GitHub は通り道にしない（本人の判断、2026-11-30。GitHub は守りを一段上に置く）。知らせに入れるのは日時と「お問い合わせ種別」だけで、名前・連絡先・本文は入れない。中身は通知メールかフォームの回答画面で読む。</p>
   <table>
     <thead><tr><th>項目</th><th>内容</th><th>状態</th></tr></thead>
     <tbody>
       <tr><td>スクリプト</td><td><code>scripts/contact-form-notify.gs</code>。置き方はファイルの先頭に書いてある。JSON の形は <code>schema</code>、<code>generated_at</code>、<code>notices[]</code>（<code>id</code>、<code>at</code>、<code>source</code>、<code>text</code>、<code>category</code>）。</td><td>済み（2026-11-30）。フォームの Apps Script に貼って保存した</td></tr>
-      <tr><td>フォームへの設置</td><td><code>setup</code> の実行（権限の承認は本人）、ウェブアプリとしてデプロイ、<code>sendTest</code> と <code>showReadUrl</code> の実行、JSON が返ることの確認。</td><td>権限の承認待ち</td></tr>
-      <tr><td>Muse に URL を渡す</td><td>読むための URL には合い言葉が入るので、連絡板には書かず、本人が Muse に直接渡す。</td><td>設置のあと</td></tr>
+      <tr><td>フォームへの設置</td><td>Apps Script のプロジェクト「lsklab.com お問い合わせの知らせ」。触れるのはこのフォームだけ（<code>@OnlyCurrentDoc</code>）。送信時のトリガーあり。ウェブアプリとしてデプロイ済み（実行は本人、アクセスは全員。合い言葉なしでは <code>forbidden</code> を返す）。テストの知らせ 1 件が JSON で返るのを確かめた。実際のフォーム送信では、まだ試していない。</td><td>済み（2026-11-30）</td></tr>
+      <tr><td>Muse に URL を渡す</td><td>読むための URL には合い言葉が入るので、連絡板には書かず、本人が Muse に直接渡す。</td><td>本人の作業</td></tr>
     </tbody>
   </table>
 
